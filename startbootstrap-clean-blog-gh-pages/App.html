@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Penalty Kick Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf2ff;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .game-box {
+            background: white;
+            width: 450px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        #field {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-box">
+    <h1>⚽ Penalty Kick Game</h1>
+    <p>Try to score against the goalkeeper!</p>
+
+    <div id="field">🥅</div>
+
+    <button onclick="shoot()">Shoot!</button>
+
+    <p id="result"></p>
+
+    <a href="scratch.html">← Back to Scratch Page</a>
+</div>
+
+<script>
+function shoot() {
+    const directions = ["left", "center", "right"];
+
+    let shot = directions[Math.floor(Math.random() * 3)];
+    let goalie = directions[Math.floor(Math.random() * 3)];
+
+    let result = document.getElementById("result");
+
+    if (shot !== goalie) {
+        result.textContent = "GOAL! You shot " + shot + ", goalie went " + goalie;
+        result.style.color = "green";
+    } else {
+        result.textContent = "SAVED! You both went " + shot;
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
